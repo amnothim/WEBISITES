@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIFTHOFJUNES — Clothing</title>
+    <meta name="description" content="FIFTHOFJUNES — clothing made for your everyday.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="#" class="logo">FIFTHOFJUNES</a>
+        <nav id="navigation">
+            <a href="#collection">SHOP</a>
+            <a href="#about">ABOUT</a>
+            <a href="#lookbook">LOOKBOOK</a>
+            <a href="#contact">CONTACT</a>
+            <button type="button" class="cart-trigger" id="cartTrigger">BAG (<span id="cartCount">0</span>)</button>
+        </nav>
+        <button type="button" class="menu-btn" aria-label="Toggle navigation" aria-controls="navigation" aria-expanded="false" onclick="toggleMenu()">☰</button>
+    </header>
+
+    <section class="hero hero-image-only" aria-label="FIFTHOFJUNES campaign banner">
+        <div class="hero-shell">
+            <div class="hero-copy">
+                <p class="hero-kicker">FIFTHOFJUNES</p>
+                <h1>NOT JUST<br>A DATE.</h1>
+                <p class="hero-sub">A STATE OF MIND.</p>
+                <a href="#collection" class="hero-button" aria-label="Shop the FIFTHOFJUNES collection">SHOP THE COLLECTION <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </section>
+
+    <section class="intro">
+        <p class="eyebrow">FIFTHOFJUNES</p>
+        <h2>WEAR YOUR<br>OWN STORY.</h2>
+        <p class="intro-text">
+            Everyday pieces created for individuality,
+            movement and self-expression.
+        </p>
+    </section>
+
+    <section id="collection" class="collection">
+        <div class="section-top">
+            <div>
+                <p class="eyebrow">01 / COLLECTION</p>
+                <h2>LATEST<br>DROP</h2>
+            </div>
+            <p class="collection-description">
+                Shirts, jackets, pants and caps from the latest
+                FIFTHOFJUNES collection.
+            </p>
+        </div>
+
+        <div class="shop-filters" role="group" aria-label="Filter products">
+            <button class="filter-btn active" data-filter="all">ALL</button>
+            <button class="filter-btn" data-filter="shirt">SHIRTS</button>
+            <button class="filter-btn" data-filter="jacket">JACKETS</button>
+            <button class="filter-btn" data-filter="pants">PANTS</button>
+            <button class="filter-btn" data-filter="cap">CAPS</button>
+        </div>
+        <div class="products" id="products"></div>
+    </section>
+
+    <section class="statement">
+        <div class="statement-number">05</div>
+        <div class="statement-content">
+            <p class="eyebrow">THE IDEA</p>
+            <h2>MADE FOR<br>THE MOMENT.</h2>
+            <p>
+                FIFTHOFJUNES is about more than what you wear.
+                It's about the moments, places and people
+                that become part of your story.
+            </p>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="about-image" role="img" aria-label="FIFTHOFJUNES streetwear collective"><span>FIFTHOFJUNES</span></div>
+        <div class="about-content">
+            <p class="eyebrow">02 / ABOUT</p>
+            <h2>MORE THAN<br>CLOTHING.</h2>
+            <p>
+                FIFTHOFJUNES was created around the idea
+                of individuality. Simple pieces. Strong
+                identity. No need to follow the crowd.
+            </p>
+            <p>Wear it your way.</p>
+        </div>
+    </section>
+
+    <section id="lookbook" class="lookbook">
+        <div class="section-top">
+            <div>
+                <p class="eyebrow">03 / LOOKBOOK</p>
+                <h2>IN<br>MOTION.</h2>
+            </div>
+        </div>
+        <div class="lookbook-grid">
+            <div class="lookbook-image look-one"><span>01</span></div>
+            <div class="lookbook-image look-two"><span>02</span></div>
+            <div class="lookbook-image look-three"><span>03</span></div>
+        </div>
+    </section>
+
+    <section class="social">
+        <p class="eyebrow">FOLLOW THE JOURNEY</p>
+        <h2>@FIFTHOFJUNES</h2>
+        <a href="https://www.instagram.com/fifthofjunes/" target="_blank" rel="noopener noreferrer" class="social-button">INSTAGRAM →</a>
+    </section>
+
+    <section id="contact" class="contact">
+        <p class="eyebrow">04 / CONTACT</p>
+        <h2>LET'S<br>TALK.</h2>
+        <p>Have a question? Want to work with us?</p>
+        <div class="contact-links">
+            <a href="https://www.instagram.com/fifthofjunes/" target="_blank" rel="noopener noreferrer">MESSAGE US ON INSTAGRAM</a>
+            <a href="https://www.instagram.com/fifthofjunes/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">FIFTHOFJUNES</div>
+        <p>© 2026 FIFTHOFJUNES</p>
+        <p>MADE WITH INTENTION.</p>
+    </footer>
+
+    <div class="modal-backdrop" id="productModal" hidden>
+        <section class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button class="close-modal" id="closeModal" aria-label="Close">×</button>
+            <div class="modal-gallery" id="modalGallery">
+                <div class="modal-main-photo">
+                    <img id="modalImage" alt="">
+                    <button type="button" id="modalPrev" class="modal-arrow modal-arrow-prev" aria-label="Previous product photo">‹</button>
+                    <button type="button" id="modalNext" class="modal-arrow modal-arrow-next" aria-label="Next product photo">›</button>
+                    <span id="modalPhotoCount" class="modal-photo-count" aria-live="polite"></span>
+                </div>
+                <div class="modal-thumbnails" id="modalThumbnails" aria-label="Product photo thumbnails"></div>
+            </div>
+            <div class="modal-details">
+                <p class="eyebrow">FIFTHOFJUNES / COLLECTION</p>
+                <h2 id="modalTitle"></h2>
+                <p id="modalPrice"></p>
+                <label for="sizeSelect">SIZE</label>
+                <select id="sizeSelect"></select>
+                <label for="quantityInput">QUANTITY</label>
+                <input type="number" id="quantityInput" min="1" max="20" value="1">
+                <button class="black-btn" id="addToBag">ADD TO BAG</button>
+                <p class="fine-print">Sizes and stock must be confirmed with the brand before ordering.</p>
+            </div>
+        </section>
+    </div>
+
+    <aside class="cart-panel" id="cartPanel" aria-label="Shopping bag" aria-hidden="true">
+        <div class="cart-header">
+            <h2>YOUR BAG</h2>
+            <button id="closeCart" aria-label="Close bag">×</button>
+        </div>
+        <div id="cartItems"></div>
+        <div class="cart-footer">
+            <p>SUBTOTAL <strong id="cartTotal">R0</strong></p>
+            <p class="fine-print">Delivery costs and stock are confirmed before payment.</p>
+            <button class="black-btn" id="checkoutBtn">ORDER VIA WHATSAPP</button>
+            <p class="fine-print" id="checkoutHelp"></p>
+        </div>
+    </aside>
+    <div class="cart-shade" id="cartShade" hidden></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
